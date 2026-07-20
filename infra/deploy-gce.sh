@@ -23,10 +23,10 @@ gcloud compute ssh "$INSTANCE" --zone "$ZONE" --tunnel-through-iap --command='se
   sudo install -o root -g root -m 0644 /tmp/debate-hub.service /etc/systemd/system/debate-hub.service
   sudo install -o root -g root -m 0644 /tmp/debate-hub.caddy /etc/caddy/sites-enabled/debate-hub.caddy
   sudo systemctl daemon-reload
-  sudo systemctl enable --now debate-hub
+  sudo systemctl enable debate-hub
+  sudo systemctl restart debate-hub
   sudo caddy validate --config /etc/caddy/Caddyfile
   sudo systemctl reload caddy
   curl --fail --silent http://127.0.0.1:8097/healthz
   echo
   systemctl is-active debate-hub caddy'
-
