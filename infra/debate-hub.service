@@ -1,0 +1,23 @@
+[Unit]
+Description=MCP Debate Hub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=debate-hub
+Group=debate-hub
+ExecStart=/opt/debate-hub/debate-hub
+Environment=LISTEN_ADDR=127.0.0.1:8097
+Environment=DEBATE_DB_PATH=/var/lib/debate-hub/debate-hub.db
+Environment=APP_ORIGIN=https://flyfy1.github.io,https://songyangyu.com
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/debate-hub
+
+[Install]
+WantedBy=multi-user.target
