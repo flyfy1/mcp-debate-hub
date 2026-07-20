@@ -13,11 +13,15 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-type bearerTransport struct{ token string }
+type bearerTransport struct {
+	token string
+	host  string
+}
 
 func (b bearerTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	clone := req.Clone(req.Context())
 	clone.Header.Set("Authorization", "Bearer "+b.token)
+	clone.Host = b.host
 	return http.DefaultTransport.RoundTrip(clone)
 }
 
@@ -44,7 +48,7 @@ func TestRemoteMCPTools(t *testing.T) {
 	client := mcp.NewClient(&mcp.Implementation{Name: "integration-test", Version: "0.1.0"}, nil)
 	session, err := client.Connect(context.Background(), &mcp.StreamableClientTransport{
 		Endpoint:   httpServer.URL + "/mcp",
-		HTTPClient: &http.Client{Transport: bearerTransport{created.Invites[0].Token}},
+		HTTPClient: &http.Client{Transport: bearerTransport{token: created.Invites[0].Token, host: "debate-api.integ.life"}},
 	}, nil)
 	if err != nil {
 		t.Fatal(err)

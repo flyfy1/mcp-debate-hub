@@ -48,7 +48,10 @@ func New(store *hub.Store, origins []string, logger *slog.Logger) http.Handler {
 			return nil
 		}
 		return s.mcpServer(actor)
-	}, &mcp.StreamableHTTPOptions{Stateless: true, JSONResponse: true, SessionTimeout: 30 * time.Minute})
+	}, &mcp.StreamableHTTPOptions{
+		Stateless: true, JSONResponse: true, SessionTimeout: 30 * time.Minute,
+		DisableLocalhostProtection: true, // Caddy is the trusted localhost proxy; outer middleware enforces Origin and Bearer auth.
+	})
 	mux.Handle("/mcp", s.withActorHandler(mcpHandler))
 	return s.logging(s.cors(mux))
 }
